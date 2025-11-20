@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venta de Combustibles</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .cartel-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+            overflow: hidden;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .banner {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .banner::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            animation: shimmer 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.1) 10px,
+                rgba(255, 255, 255, 0.1) 20px
+            );
+            animation: moveStripes 20s linear infinite;
+        }
+
+        @keyframes moveStripes {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        .banner h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .banner p {
+            font-size: 1.3em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .producto-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            color: white;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .producto-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .producto-card:hover::before {
+            left: 100%;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .producto-card.gasolina {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .producto-card.cloro {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .producto-card.diesel {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .producto-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .producto-nombre {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .producto-descripcion {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        .contacto {
+            margin-top: 40px;
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            color: white;
+        }
+
+        .contacto h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .contacto-info {
+            font-size: 1.3em;
+            margin: 10px 0;
+        }
+
+        .contacto-info strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 0.9em;
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .precio {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideDown 0.4s;
+            position: relative;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            right: 20px;
+            top: 15px;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .modal-header {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .modal-body {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .btn-llamar {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-llamar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Partículas de fondo */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: particleFloat 15s infinite;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .contacto-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-contacto {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-contacto:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .estrellas {
+            color: #ffd700;
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .banner h1 {
+                font-size: 2em;
+            }
+            
+            .productos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+
+            .modal-content {
+                margin: 20% auto;
+                padding: 20px;
+            }
+
+            .contacto-buttons {
+                flex-direction: column;
+            }
+
+            .btn-contacto {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cartel-container">
+        <div class="banner">
+            <h1>🚗 VENTA DE COMBUSTIBLES 🚗</h1>
+            <p>🔥 Productos de Calidad | Servicio Confiable ⭐</p>
+            <p style="font-size: 0.9em; margin-top: 10px; opacity: 0.9;">💯 Garantía de Calidad | 🚚 Entrega Rápida</p>
+        </div>
+
+        <div class="content">
+            <div class="productos-grid">
+                <div class="producto-card gasolina floating" data-producto="gasolina" data-precio="4.50" data-descripcion="Gasolina Premium de alta calidad. Ideal para vehículos de alto rendimiento.">
+                    <span class="producto-icon">⛽</span>
+                    <div class="producto-nombre">Gasolina</div>
+                    <div class="producto-descripcion">Combustible Premium</div>
+                    <div class="precio" id="precio-gasolina">$4.50</div>
+                    <div class="badge">✅ Disponible</div>
+                </div>
+
+                <div class="producto-card cloro floating" data-producto="cloro" data-precio="3.25" data-descripcion="Esencia de cloro pura. Producto químico de calidad industrial." style="animation-delay: 0.5s;">
+                    <span class="producto-icon">🧪</span>
+                    <div class="producto-nombre">Esencia de Cloro</div>
+                    <div class="producto-descripcion">Producto Químico</div>
+                    <div class="precio" id="precio-cloro">$3.25</div>
+                    <div class="badge">✅ Disponible</div>
+                </div>
+
+                <div class="producto-card diesel floating" data-producto="diesel" data-precio="4.20" data-descripcion="Diesel de calidad superior. Perfecto para maquinaria pesada y vehículos diésel." style="animation-delay: 1s;">
+                    <span class="producto-icon">🛢️</span>
+                    <div class="producto-nombre">Diesel</div>
+                    <div class="producto-descripcion">Combustible Diésel</div>
+                    <div class="precio" id="precio-diesel">$4.20</div>
+                    <div class="badge">✅ Disponible</div>
+                </div>
+            </div>
+
+            <div class="contacto">
+                <h2>📞 Contáctanos</h2>
+                <div class="estrellas">⭐⭐⭐⭐⭐</div>
+                <div class="contacto-info">
+                    <strong>Teléfono:</strong>
+                    <span id="telefono">098-150-7412</span>
+                </div>
+                <div class="contacto-info">
+                    <strong>Email:</strong>
+                    <span id="email">maesquinonez@gmail.com</span>
+                </div>
+                <div class="contacto-info">
+                    <strong>Horario:</strong>
+                    <span>Lunes a Domingo: 6:00 AM - 10:00 PM</span>
+                </div>
+                <div class="contacto-buttons">
+                    <a href="tel:+593981507412" class="btn-contacto">📞 Llamar Ahora</a>
+                    <a href="mailto:maesquinonez@gmail.com" class="btn-contacto">✉️ Enviar Email</a>
+                    <a href="https://wa.me/593981507412" class="btn-contacto" target="_blank">💬 WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="productoModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-header" id="modal-header"></div>
+            <div class="modal-body" id="modal-body"></div>
+            <a href="tel:+593981507412" class="btn-llamar" id="btn-llamar-modal">📞 Llamar para Consultar</a>
+        </div>
+    </div>
+
+    <!-- Partículas de fondo -->
+    <div class="particles" id="particles"></div>
+
+    <script>
+        // Efectos interactivos con JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.producto-card');
+            const modal = document.getElementById('productoModal');
+            const closeBtn = document.querySelector('.close');
+            
+            // Crear partículas de fondo
+            crearParticulas();
+            
+            // Animar precios al cargar
+            animarPrecios();
+            
+            // Efecto de click en las tarjetas - Abre modal
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const producto = this.getAttribute('data-producto');
+                    const precio = this.getAttribute('data-precio');
+                    const descripcion = this.getAttribute('data-descripcion');
+                    const nombre = this.querySelector('.producto-nombre').textContent;
+                    
+                    // Abrir modal
+                    abrirModal(nombre, descripcion, precio, producto);
+                    
+                    // Efecto de pulso al hacer click
+                    this.style.animation = 'none';
+                    setTimeout(() => {
+                        this.style.animation = 'pulse 0.5s ease-in-out';
+                    }, 10);
+                    
+                    // Efecto visual adicional
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+
+                // Efecto de hover mejorado
+                card.addEventListener('mouseenter', function() {
+                    this.style.transition = 'all 0.3s ease';
+                });
+            });
+
+            // Cerrar modal
+            closeBtn.onclick = function() {
+                modal.style.display = 'none';
+            }
+
+            window.onclick = function(event) {
+                if (event.target == modal) {
+                    modal.style.display = 'none';
+                }
+            }
+
+            // Función para abrir modal
+            function abrirModal(nombre, descripcion, precio, producto) {
+                document.getElementById('modal-header').textContent = nombre;
+                document.getElementById('modal-body').innerHTML = `
+                    <p><strong>Precio:</strong> $${precio} por litro</p>
+                    <p>${descripcion}</p>
+                    <p style="margin-top: 15px;"><strong>💡 Nota:</strong> Los precios pueden variar. Contáctanos para más información.</p>
+                `;
+                modal.style.display = 'block';
+            }
+
+            // Crear partículas animadas
+            function crearParticulas() {
+                const particlesContainer = document.getElementById('particles');
+                const numParticles = 20;
+                
+                for (let i = 0; i < numParticles; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    const size = Math.random() * 5 + 2;
+                    particle.style.width = size + 'px';
+                    particle.style.height = size + 'px';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.animationDelay = Math.random() * 15 + 's';
+                    particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                    particlesContainer.appendChild(particle);
+                }
+            }
+
+            // Animar precios
+            function animarPrecios() {
+                const precios = document.querySelectorAll('.precio');
+                precios.forEach(precio => {
+                    const precioTexto = precio.textContent;
+                    const valor = parseFloat(precioTexto.replace('$', ''));
+                    
+                    // Efecto de entrada
+                    precio.style.opacity = '0';
+                    precio.style.transform = 'scale(0.5)';
+                    
+                    setTimeout(() => {
+                        precio.style.transition = 'all 0.5s ease';
+                        precio.style.opacity = '1';
+                        precio.style.transform = 'scale(1)';
+                    }, 500);
+                });
+            }
+
+            // Efecto parallax suave al hacer scroll
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const banner = document.querySelector('.banner');
+                if (banner) {
+                    banner.style.transform = `translateY(${scrolled * 0.3}px)`;
+                }
+            });
+
+            // Efecto de brillo intermitente a las tarjetas
+            setInterval(() => {
+                cards.forEach((card, index) => {
+                    setTimeout(() => {
+                        card.style.boxShadow = '0 15px 35px rgba(255, 255, 255, 0.3)';
+                        setTimeout(() => {
+                            card.style.boxShadow = '';
+                        }, 300);
+                    }, index * 200);
+                });
+            }, 5000);
+
+            // Efecto de entrada para las tarjetas
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+
+            // Efecto de rotación en los iconos al hover
+            cards.forEach(card => {
+                const icon = card.querySelector('.producto-icon');
+                card.addEventListener('mouseenter', function() {
+                    icon.style.transform = 'rotate(360deg) scale(1.2)';
+                    icon.style.transition = 'transform 0.5s ease';
+                });
+                card.addEventListener('mouseleave', function() {
+                    icon.style.transform = 'rotate(0deg) scale(1)';
+                });
+            });
+
+            // Contador de visitas (simulado)
+            let visitas = localStorage.getItem('visitas') || 0;
+            visitas = parseInt(visitas) + 1;
+            localStorage.setItem('visitas', visitas);
+            console.log(`Visitas: ${visitas}`);
+        });
+
+        // Función para cambiar información de contacto
+        function actualizarContacto(telefono, email, whatsapp) {
+            document.getElementById('telefono').textContent = telefono;
+            document.getElementById('email').textContent = email;
+            
+            // Actualizar enlaces
+            const btnLlamar = document.querySelector('.btn-llamar');
+            const btnLlamarModal = document.getElementById('btn-llamar-modal');
+            const btnContacto = document.querySelectorAll('.btn-contacto');
+            
+            // Formato para teléfono (agregar código de país si no lo tiene)
+            let telefonoLimpio = telefono.replace(/\D/g, '');
+            if (!telefonoLimpio.startsWith('593')) {
+                telefonoLimpio = '593' + telefonoLimpio;
+            }
+            
+            if (btnLlamar) btnLlamar.href = `tel:+${telefonoLimpio}`;
+            if (btnLlamarModal) btnLlamarModal.href = `tel:+${telefonoLimpio}`;
+            if (btnContacto[0]) btnContacto[0].href = `tel:+${telefonoLimpio}`;
+            if (btnContacto[1]) btnContacto[1].href = `mailto:${email}`;
+            if (btnContacto[2] && whatsapp) {
+                let whatsappLimpio = whatsapp.replace(/\D/g, '');
+                if (!whatsappLimpio.startsWith('593')) {
+                    whatsappLimpio = '593' + whatsappLimpio;
+                }
+                btnContacto[2].href = `https://wa.me/${whatsappLimpio}`;
+            }
+        }
+
+        // Configuración automática con los datos proporcionados
+        actualizarContacto('098-150-7412', 'maesquinonez@gmail.com', '0981507412');
+    </script>
+</body>
+</html>
